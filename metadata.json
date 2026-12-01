@@ -1,0 +1,6 @@
+{
+  "name": "Mafs Chicken",
+  "description": "Crispy golden chicken, fresh burgers, and direct neighborhood delivery from Mafs Chicken.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #140f0c;
+    color: #f3ece4;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Tactile chunky button & card shadows tuned for dark charcoal/brown surfaces */
+.chunky-shadow {
+  box-shadow: 0 3px 0 #090604;
+}
+
+.chunky-shadow-sm {
+  box-shadow: 0 2px 0 #090604;
+}
+
+.chunky-shadow-lg {
+  box-shadow: 0 5px 0 #090604;
+}
+
+.chunky-btn {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 150ms ease;
+}
+
+.chunky-btn:hover {
+  transform: translateY(-1px);
+}
+
+.chunky-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #090604;
+}
+
+/* Animated Delivery Cyclist Keyframes (compositor-only transforms & opacity) */
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bikeRideBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes windStreak {
+  0% {
+    transform: translateX(18px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-46px);
+    opacity: 0;
+  }
+}
+
+.animate-wheel-spin {
+  animation: wheelSpin 0.9s linear infinite;
+}
+
+.animate-bike-bob {
+  animation: bikeRideBob 0.55s ease-in-out infinite;
+}
+
+.animate-wind-1 {
+  animation: windStreak 0.95s linear infinite;
+}
+
+.animate-wind-2 {
+  animation: windStreak 1.15s linear infinite 0.3s;
+}
+
+.animate-wind-3 {
+  animation: windStreak 0.85s linear infinite 0.6s;
+}
+
+/* ============================================================================
+ * Compact Reviews Continuous Marquee Section (White Cards + Black Outline)
+ * ============================================================================ */
+@keyframes reviewsMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-section {
+  width: 100%;
+  background-color: #140f0c;
+  border-top: 1px solid #2d221b;
+  border-bottom: 1px solid #2d221b;
+  color: #f5efe8;
+}
+
+.reviews-marquee-viewport {
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 10px 0;
+  margin: -10px 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+.reviews-marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  gap: 12px;
+  animation: reviewsMarqueeScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.reviews-marquee-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 calc((100cqw - 24px) / 3);
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #090604;
+  box-shadow: 0 3px 0 #090604;
+  color: #140f0c;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reviews-marquee-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  z-index: 10;
+  border-color: #ea580c;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+}
+
+.reviews-marquee-quote {
+  font-size: 11px;
+  line-height: 1.42;
+  flex: 1 1 auto;
+  color: #1f1712;
+}
+
+.reviews-marquee-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e6dfd7;
+}
+
+@media (max-width: 1000px) {
+  .reviews-marquee-track,
+  .reviews-marquee-group {
+    gap: 12px;
+  }
+
+  .reviews-marquee-card {
+    flex: 0 0 calc((100cqw - 12px) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .reviews-marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 2%,
+      black 96%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 2%,
+      black 96%,
+      transparent
+    );
+  }
+
+  .reviews-marquee-track,
+  .reviews-marquee-group {
+    gap: 10px;
+  }
+
+  .reviews-marquee-card {
+    flex: 0 0 calc(100cqw - 48px);
+    padding: 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 8px 0;
+    margin: -8px 0;
+  }
+
+  .reviews-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reviews-marquee-group-duplicate {
+    display: none !important;
+  }
+
+  .reviews-marquee-card:hover {
+    transform: none;
+  }
+}
